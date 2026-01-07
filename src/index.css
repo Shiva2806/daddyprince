@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Daddy Prince — Dark Heritage Design System */
+
+@layer base {
+  :root {
+    /* Core Museum Palette */
+    --background: 0 0% 10%; /* #1A1A1A - Dark Charcoal */
+    --foreground: 40 23% 92%; /* Warm off-white for dark backgrounds */
+
+    --card: 39 33% 92%; /* #F5F0E6 - Warm Parchment */
+    --card-foreground: 0 0% 17%; /* #2B2B2B - Charcoal text */
+
+    --popover: 39 33% 92%;
+    --popover-foreground: 0 0% 17%;
+
+    --primary: 42 52% 54%; /* #C9A24D - Heritage Gold */
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 39 33% 92%; /* Parchment */
+    --secondary-foreground: 0 0% 17%;
+
+    --muted: 0 0% 15%; /* Slightly lighter charcoal */
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 42 52% 54%; /* Gold */
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 42 30% 30%;
+    --input: 0 0% 20%;
+    --ring: 42 52% 54%;
+
+    --radius: 0.25rem;
+
+    /* Custom Heritage Tokens */
+    --charcoal: 0 0% 10%;
+    --charcoal-light: 0 0% 15%;
+    --parchment: 39 33% 92%;
+    --parchment-dark: 39 25% 85%;
+    --gold: 42 52% 54%;
+    --gold-light: 42 52% 65%;
+    --gold-dark: 42 52% 45%;
+    --text-dark: 0 0% 17%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 23% 92%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 23% 92%;
+    --sidebar-border: 42 30% 25%;
+    --sidebar-ring: 42 52% 54%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 40 23% 92%;
+    --card: 0 0% 12%;
+    --card-foreground: 40 23% 92%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 40 23% 92%;
+    --primary: 42 52% 54%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 23% 92%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 42 52% 54%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 30% 25%;
+    --input: 0 0% 18%;
+    --ring: 42 52% 54%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 40 23% 92%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 23% 92%;
+    --sidebar-border: 42 30% 20%;
+    --sidebar-ring: 42 52% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  /* Heritage Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out forwards;
+  }
+
+  .animate-slide-out-right {
+    animation: slideOutRight 0.3s ease-in forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Heritage text gradient */
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent;
+  }
+
+  /* Framed artifact effect */
+  .artifact-frame {
+    @apply border border-border/30 shadow-lg shadow-black/20;
+  }
+
+  /* Museum placard style */
+  .placard {
+    @apply border-l-2 border-primary pl-4 py-2;
+  }
+}
